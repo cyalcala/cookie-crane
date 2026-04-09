@@ -1,0 +1,24 @@
+{
+  "fortunes": [
+    { "id": 1, "message": "Consistency is the superpower of champions.", "category": "Success" },
+    { "id": 2, "message": "Your potential is a limited resource only if you believe it is.", "category": "Success" },
+    { "id": 3, "message": "A giant leap starts with a micro-adjustment.", "category": "Motivation" },
+    { "id": 4, "message": "Focus on the process, and the prize will chase you.", "category": "Wisdom" },
+    { "id": 5, "message": "Simplicity is the ultimate form of digital luxe.", "category": "Aesthetic" },
+    { "id": 6, "message": "The best way to predict the future is to ship it.", "category": "Success" },
+    { "id": 7, "message": "Luxury is a state of mind, not a price point.", "category": "Aesthetic" },
+    { "id": 8, "message": "Action is the fundamental key to all success.", "category": "Motivation" },
+    { "id": 9, "message": "Stay hungry, stay foolish, stay polished.", "category": "Wisdom" },
+    { "id": 10, "message": "Your vision is your only limit.", "category": "Motivation" },
+    { "id": 11, "message": "High speed, low drag. That is the way.", "category": "Success" },
+    { "id": 12, "message": "Elegance is the only beauty that never fades.", "category": "Aesthetic" },
+    { "id": 13, "message": "Dream big, execute precisely.", "category": "Success" },
+    { "id": 14, "message": "The universe rewards momentum.", "category": "Motivation" },
+    { "id": 15, "message": "Quality is never an accident.", "category": "Success" },
+    { "id": 16, "message": "Mastery requires patience and pink neon.", "category": "Aesthetic" },
+    { "id": 17, "message": "Fortune favors the bold and the glossy.", "category": "Success" },
+    { "id": 18, "message": "Rest at the finish, not in the middle.", "category": "Motivation" },
+    { "id": 19, "message": "Clutter is the enemy of the elite.", "category": "Wisdom" },
+    { "id": 20, "message": "Your next big catch is just one drop away.", "category": "Motivation" }
+  ]
+}
