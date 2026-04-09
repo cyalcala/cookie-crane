@@ -8,6 +8,7 @@ export interface GameState {
   isMobile: boolean;
   isDragging: boolean;
   clawPosition: [number, number, number];
+  showConfetti: boolean;
 }
 
 export interface Fortune {
