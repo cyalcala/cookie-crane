@@ -32,11 +32,21 @@ export function useAudio() {
   }, [soundEnabled]);
 
   useEffect(() => {
-    if (status === 'moving') sounds.current.move?.play();
-    else sounds.current.move?.stop();
+    if (status === 'moving' && sounds.current.move) {
+      sounds.current.move.play();
+    } else {
+      sounds.current.move?.stop();
+    }
 
-    if (status === 'grabbing') sounds.current.clack?.play();
-    if (status === 'success') sounds.current.success?.play();
+    if (status === 'grabbing' && sounds.current.clack) {
+      sounds.current.clack.play();
+    }
+    if (status === 'success' && sounds.current.success) {
+      sounds.current.success.play();
+    }
+    if (status === 'dropping' && sounds.current.clack) {
+      sounds.current.clack.play();
+    }
   }, [status]);
 
   return sounds.current;

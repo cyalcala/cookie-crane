@@ -38,6 +38,7 @@ export default function ClawRig() {
 
     const { forward, backward, left, right, drop } = getKeys();
     
+    // 1. Handle Keyboard Input
     const moveX = (right ? 1 : 0) - (left ? 1 : 0);
     const moveZ = (backward ? 1 : 0) - (forward ? 1 : 0);
 
@@ -49,6 +50,17 @@ export default function ClawRig() {
       craneRef.current.setNextKinematicTranslation({ x: newX, y: 8, z: newZ });
       armRef.current.setNextKinematicTranslation({ x: newX, y: 8, z: newZ });
       setClawPosition([newX, 8, newZ]);
+    } 
+    // 2. Sync with Store (for Joystick support)
+    else {
+      const targetPos = new Vector3(...clawPosition);
+      const currentPos = craneRef.current.translation();
+      
+      // Smoothly interpolate towards target store position if it differs significantly
+      if (Math.abs(currentPos.x - targetPos.x) > 0.01 || Math.abs(currentPos.z - targetPos.z) > 0.01) {
+          craneRef.current.setNextKinematicTranslation({ x: targetPos.x, y: 8, z: targetPos.z });
+          armRef.current.setNextKinematicTranslation({ x: targetPos.x, y: 8, z: targetPos.z });
+      }
     }
 
     if (drop) {
@@ -58,42 +70,51 @@ export default function ClawRig() {
 
   useEffect(() => {
     if (status === 'dropping' && craneRef.current) {
-        gsap.to(armRef.current?.translation() || {}, {
+    if (status === 'dropping' && craneRef.current && armRef.current) {
+        const currentPos = craneRef.current.translation();
+        const proxy = { y: 8 };
+        
+        gsap.to(proxy, {
             y: 2,
             duration: 1.5,
             ease: "power2.inOut",
-            onUpdate: function() {
-                armRef.current?.setNextKinematicTranslation({ 
-                    x: craneRef.current!.translation().x, 
-                    y: (this as any).targets()[0].y, 
-                    z: craneRef.current!.translation().z 
-                });
+            onUpdate: () => {
+                if (armRef.current && craneRef.current) {
+                    armRef.current.setNextKinematicTranslation({ 
+                        x: currentPos.x, 
+                        y: proxy.y, 
+                        z: currentPos.z 
+                    });
+                }
             },
             onComplete: () => {
                 setStatus('grabbing');
                 setTimeout(() => {
-                    gsap.to(armRef.current?.translation() || {}, {
+                    gsap.to(proxy, {
                         y: 8,
                         duration: 1.5,
                         ease: "power2.inOut",
-                        onUpdate: function() {
-                           armRef.current?.setNextKinematicTranslation({ 
-                               x: craneRef.current!.translation().x, 
-                               y: (this as any).targets()[0].y, 
-                               z: craneRef.current!.translation().z 
-                           });
+                        onUpdate: () => {
+                            if (armRef.current && craneRef.current) {
+                                armRef.current.setNextKinematicTranslation({ 
+                                    x: currentPos.x, 
+                                    y: proxy.y, 
+                                    z: currentPos.z 
+                                });
+                            }
                         },
                         onComplete: () => {
-                            gsap.to(craneRef.current!.translation(), {
+                            const returnPos = { x: currentPos.x, z: currentPos.z };
+                            gsap.to(returnPos, {
                                 x: 0,
                                 z: 4,
                                 duration: 1,
-                                onUpdate: function() {
-                                    const nextX = (this as any).targets()[0].x;
-                                    const nextZ = (this as any).targets()[0].z;
-                                    craneRef.current?.setNextKinematicTranslation({ x: nextX, y: 8, z: nextZ });
-                                    armRef.current?.setNextKinematicTranslation({ x: nextX, y: 8, z: nextZ });
-                                    setClawPosition([nextX, 8, nextZ]);
+                                onUpdate: () => {
+                                    if (craneRef.current && armRef.current) {
+                                        craneRef.current.setNextKinematicTranslation({ x: returnPos.x, y: 8, z: returnPos.z });
+                                        armRef.current.setNextKinematicTranslation({ x: returnPos.x, y: 8, z: returnPos.z });
+                                        setClawPosition([returnPos.x, 8, returnPos.z]);
+                                    }
                                 },
                                 onComplete: () => {
                                     setStatus('idle');
@@ -104,6 +125,7 @@ export default function ClawRig() {
                 }, 1000);
             }
         });
+    }
     }
   }, [status, setStatus, setClawPosition]);
 

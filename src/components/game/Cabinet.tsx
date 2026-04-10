@@ -77,8 +77,14 @@ export default function Cabinet() {
         onIntersectionEnter={() => {
           incrementScore();
           triggerConfetti();
-          const randomFortune = fortunesData.fortunes[Math.floor(Math.random() * fortunesData.fortunes.length)].message;
-          setFortune(randomFortune);
+          
+          if (fortunesData?.fortunes?.length > 0) {
+            const randomIndex = Math.floor(Math.random() * fortunesData.fortunes.length);
+            const randomFortune = fortunesData.fortunes[randomIndex]?.message;
+            if (randomFortune) setFortune(randomFortune);
+          } else {
+            setFortune("You have found a mysterious empty fortune. The future is unwritten.");
+          }
         }}
       >
          <mesh position={[0, -0.4, 4]} rotation={[-Math.PI/2, 0, 0]}>
