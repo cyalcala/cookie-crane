@@ -39,11 +39,11 @@ export default function ClawRig() {
     const { forward, backward, left, right, drop } = getKeys();
     
     // 1. Handle Keyboard Input
+    const speed = 5;
     const moveX = (right ? 1 : 0) - (left ? 1 : 0);
     const moveZ = (backward ? 1 : 0) - (forward ? 1 : 0);
 
     if (moveX !== 0 || moveZ !== 0) {
-      const speed = 5;
       const newX = Math.max(-4, Math.min(4, craneRef.current.translation().x + moveX * speed * delta));
       const newZ = Math.max(-4, Math.min(4, craneRef.current.translation().z + moveZ * speed * delta));
       
@@ -51,15 +51,23 @@ export default function ClawRig() {
       armRef.current.setNextKinematicTranslation({ x: newX, y: 8, z: newZ });
       setClawPosition([newX, 8, newZ]);
     } 
-    // 2. Sync with Store (for Joystick support)
+    // 2. Sync with Store (for Joystick / Store-driven Support)
     else {
       const targetPos = new Vector3(...clawPosition);
       const currentPos = craneRef.current.translation();
       
-      // Smoothly interpolate towards target store position if it differs significantly
-      if (Math.abs(currentPos.x - targetPos.x) > 0.01 || Math.abs(currentPos.z - targetPos.z) > 0.01) {
-          craneRef.current.setNextKinematicTranslation({ x: targetPos.x, y: 8, z: targetPos.z });
-          armRef.current.setNextKinematicTranslation({ x: targetPos.x, y: 8, z: targetPos.z });
+      // Calculate delta to move towards targetPos
+      const dx = targetPos.x - currentPos.x;
+      const dz = targetPos.z - currentPos.z;
+      
+      if (Math.abs(dx) > 0.001 || Math.abs(dz) > 0.001) {
+          // Use a small lerp-like factor or just move directly if close
+          const lerpFactor = 0.5; // Quick snap for responsiveness
+          const nextX = currentPos.x + dx * lerpFactor;
+          const nextZ = currentPos.z + dz * lerpFactor;
+          
+          craneRef.current.setNextKinematicTranslation({ x: nextX, y: 8, z: nextZ });
+          armRef.current.setNextKinematicTranslation({ x: nextX, y: 8, z: nextZ });
       }
     }
 

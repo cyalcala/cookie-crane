@@ -19,7 +19,7 @@ export const useGameState = create<GameState & GameActions>((set) => ({
   soundEnabled: true,
   isMobile: false,
   isDragging: false,
-  clawPosition: [0, 5, 0],
+  clawPosition: [0, 8, 0],
   showConfetti: false,
 
   setStatus: (status) => set({ status }),
@@ -34,8 +34,9 @@ export const useGameState = create<GameState & GameActions>((set) => ({
   },
   moveClaw: (delta) => set((state) => {
     if (state.status !== 'idle') return state;
-    const newX = Math.max(-4, Math.min(4, state.clawPosition[0] + (delta.x || 0)));
-    const newZ = Math.max(-4, Math.min(4, state.clawPosition[2] + (delta.z || 0)));
+    const speed = state.isMobile ? 0.2 : 0.15; // Smooth scaling
+    const newX = Math.max(-4, Math.min(4, state.clawPosition[0] + (delta.x || 0) * speed));
+    const newZ = Math.max(-4, Math.min(4, state.clawPosition[2] + (delta.z || 0) * speed));
     return { clawPosition: [newX, state.clawPosition[1], newZ] };
   }),
 }));
