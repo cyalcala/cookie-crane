@@ -1,10 +1,10 @@
 import { useGameState } from '@/store/useGameState';
-import { Volume2, VolumeX, Ghost } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import VirtualJoystick from './VirtualJoystick';
 
 export default function MobileHUD() {
-  const { score, status, setStatus, soundEnabled, toggleSound, isMobile } = useGameState();
+  const { score, status, setStatus, soundEnabled, toggleSound } = useGameState();
 
   const handleDrop = () => {
     if (status === 'idle') {

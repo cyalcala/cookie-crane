@@ -2,7 +2,7 @@
 
 import { useGLTF, Clone } from '@react-three/drei';
 import { RigidBody } from '@react-three/rapier';
-import { Suspense, useMemo } from 'react';
+import { Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
 interface GltfToyProps {

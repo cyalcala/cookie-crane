@@ -2,7 +2,7 @@
 
 import { useFrame } from '@react-three/fiber';
 import { RigidBody, RapierRigidBody } from '@react-three/rapier';
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import { MeshStandardMaterial, Vector3 } from 'three';
 import { useGameState } from '@/store/useGameState';
 import { useKeyboardControls } from '@react-three/drei';

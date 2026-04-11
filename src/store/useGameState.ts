@@ -13,7 +13,7 @@ interface GameActions {
 }
 
 export const useGameState = create<GameState & GameActions>((set) => ({
-  status: 'idle',
+  status: 'lobby',
   score: 0,
   activeFortune: null,
   soundEnabled: true,

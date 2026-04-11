@@ -1,4 +1,4 @@
-export type GameStatus = 'idle' | 'moving' | 'dropping' | 'grabbing' | 'returning' | 'success' | 'resetting';
+export type GameStatus = 'lobby' | 'idle' | 'moving' | 'dropping' | 'grabbing' | 'returning' | 'success' | 'resetting';
 
 export interface GameState {
   status: GameStatus;
